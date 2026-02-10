@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useApp } from "@/context/AppContext";
 import { apiService } from "@/lib/api";
+import { API_BASE_URL } from "@/lib/env";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -770,7 +771,7 @@ export function ChatWindow({ isOpen, onClose, conversations, onConversationsUpda
                                 <div className="space-y-2">
                                   {message.mimeType?.startsWith('image/') ? (
                                     <img
-                                      src={`${import.meta.env.VITE_API_URL?.replace('/api', '')}${message.filePath}`}
+                                      src={`${API_BASE_URL.replace('/api', '')}${message.filePath}`}
                                       alt={message.fileName || "Image"}
                                       className="max-w-full rounded max-h-64 object-contain"
                                     />
@@ -781,7 +782,7 @@ export function ChatWindow({ isOpen, onClose, conversations, onConversationsUpda
                                         <span className="text-sm">{message.fileName || "File"}</span>
                                       </div>
                                       <a
-                                        href={`${import.meta.env.VITE_API_URL?.replace('/api', '')}${message.filePath}`}
+                                        href={`${API_BASE_URL.replace('/api', '')}${message.filePath}`}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="flex items-center gap-2 text-sm underline"

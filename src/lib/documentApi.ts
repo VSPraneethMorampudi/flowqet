@@ -4,7 +4,9 @@
  */
 
 // Backend URL - can be changed based on environment
-export const DOCUMENT_API_URL = import.meta.env.VITE_DOCUMENT_API_URL || 'http://localhost:5000';
+import { DOCUMENT_API_URL } from "./env";
+
+export { DOCUMENT_API_URL };
 
 /**
  * Check if the document generation service is available

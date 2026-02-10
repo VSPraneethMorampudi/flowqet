@@ -1,7 +1,6 @@
 // API Service Layer for Flowqet
 // Base URL: https://flowqet.crafttori.com/api
-
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'https://flowqet.crafttori.com/api';
+import { API_BASE_URL } from "./env";
 
 interface ApiResponse<T> {
   data?: T;
